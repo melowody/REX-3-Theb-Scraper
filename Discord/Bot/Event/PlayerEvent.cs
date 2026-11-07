@@ -19,7 +19,7 @@ namespace GooberTracker.Discord.Bot.Event;
 public class PlayerEvent(GooberBot bot, Track track) : EventTracker.Event(bot, track)
 {
     protected override Task<List<Channel>> Channels => GetChannels();
-    protected virtual Task<string> Title => Task.FromResult("GOOBER");
+    protected virtual Task<string> Title => Task.FromResult("PLAYER");
 
     private async Task<Goober?> GetGoober()
     {
@@ -103,10 +103,18 @@ public class PlayerEvent(GooberBot bot, Track track) : EventTracker.Event(bot, t
         var eStr = eOre?.Name ?? "None";
 
         var rarity = await track.Rarity;
+
+        var title = await Title;
+        if (channel.Type == ChannelType.Player)
+        {
+            title = "PLAYER";
+            if ((await bot.GetChannelAsync((ulong)channel.ChannelId) as ITextChannel)?.GuildId ==
+                HardCoded.GoobervilleId) title = "GOOBER";
+        }
         
         return Smart.Format(message, new
         {
-            guild = (await Title).Extend(),
+            guild = title.Extend(),
             player = track.PlayerStr.Extend(),
             player_ping = (await GetPlayerPing(channel)).Extend(),
             variant = (variantName is { Length: > 0 } ? $"{variantName} " : "").Extend(),

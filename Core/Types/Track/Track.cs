@@ -1,5 +1,4 @@
-﻿using System.Text.Json;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 using GooberTracker.Core.Types.Event;
 using GooberTracker.Core.Types.Multiplier;
 using GooberTracker.Core.Types.Ore;
