@@ -32,7 +32,7 @@ public class ManualCommand : InteractionModuleBase<SocketInteractionContext>
             return;
         }
 
-        var track = new Track(-1, username, variantId, oreId, spawnerId, eventId, minedStr, equipStr, DateTimeOffset.UtcNow.ToString("O"));
+        var track = new Track(HardCoded.ManualTrackId, username, variantId, oreId, spawnerId, eventId, minedStr.Replace(",", ""), equipStr, DateTimeOffset.UtcNow.ToString("O"));
         Scraper.Sender.Scraper.TrackStack?.Push(track);
 
         await ModifyOriginalResponseAsync(x => x.Content = "Tracked!");

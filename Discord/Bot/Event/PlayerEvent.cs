@@ -111,6 +111,11 @@ public class PlayerEvent(GooberBot bot, Track track) : EventTracker.Event(bot, t
             if ((await bot.GetChannelAsync((ulong)channel.ChannelId) as ITextChannel)?.GuildId ==
                 HardCoded.GoobervilleId) title = "GOOBER";
         }
+
+        if (track.Id == HardCoded.ManualTrackId)
+        {
+            eStr += "\n-# `(Manual Track)`";
+        }
         
         return Smart.Format(message, new
         {
