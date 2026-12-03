@@ -34,4 +34,14 @@ public class SpawnerManager : AbstractDirectusManager<Spawner>
             return AutocompletionResult.FromSuccess(caves.Select(async cave => new AutocompleteResult(await this.GetName(cave), cave.Id)).Select(t => t.Result).Take(25));
         }
     }
+    
+    public class SpawnerAutocompleteHandler : AutocompleteHandler
+    {
+        public override async Task<AutocompletionResult> GenerateSuggestionsAsync(IInteractionContext context, IAutocompleteInteraction autocompleteInteraction,
+            IParameterInfo parameter, IServiceProvider services)
+        {
+            var spawners = await Instance.GetAll(autocompleteInteraction.Data.Current.Value.ToString() ?? "");
+            return AutocompletionResult.FromSuccess(spawners.Select(async spawner => new AutocompleteResult(await this.GetName(spawner), spawner.Id)).Select(t => t.Result).Take(25));
+        }
+    }
 }

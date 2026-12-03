@@ -20,7 +20,8 @@ public class GooberBot : DiscordSocketClient
         typeof(AdjustedCommand),
         typeof(CaveCommand),
         typeof(RegisterCommand),
-        typeof(RemoveCommand)
+        typeof(RemoveCommand),
+        typeof(ManualCommand)
     ];
     
     private bool _commandsRegistered;

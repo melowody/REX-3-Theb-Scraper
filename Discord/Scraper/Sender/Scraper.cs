@@ -15,7 +15,7 @@ namespace GooberTracker.Discord.Scraper.Sender;
 
 public partial class Scraper(CancellationTokenSource cts) : Utils.JsonSender(cts)
 {
-    private static readonly Utils.AsyncStack<Track>? TrackStack = new(CancellationToken.None);
+    public static readonly Utils.AsyncStack<Track>? TrackStack = new(CancellationToken.None);
 
     public static Task<Track?> GetTrack() => TrackStack?.Pop() ?? Task.FromResult<Track?>(null);
 

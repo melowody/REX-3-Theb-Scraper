@@ -1,4 +1,8 @@
-﻿namespace GooberTracker.Core.Types.Event;
+﻿using Discord;
+using Discord.Interactions;
+using GooberTracker.Core.Types.Ore;
+
+namespace GooberTracker.Core.Types.Event;
 
 public class EventManager : AbstractDirectusManager<Event>
 {
@@ -16,4 +20,21 @@ public class EventManager : AbstractDirectusManager<Event>
         x => x.OreId == ore.Id,
         new {ore = ore.Id}
     );
+    
+    public class EventAutocompleteHandler : AutocompleteHandler
+    {
+        public override async Task<AutocompletionResult> GenerateSuggestionsAsync(IInteractionContext context, IAutocompleteInteraction autocompleteInteraction,
+            IParameterInfo parameter, IServiceProvider services)
+        {
+            var ores = await OreManager.Instance.GetAll(autocompleteInteraction.Data.Current.Value.ToString() ?? "", 25);
+            var events = new List<(Event, Ore.Ore)>();
+            foreach (var ore in ores)
+            {
+                var @event = await Instance.Get(ore);
+                if (@event == null) continue;
+                events.Add((@event, ore));
+            }
+            return AutocompletionResult.FromSuccess(events.Select(entry => Task.FromResult(new AutocompleteResult(entry.Item2.Name, entry.Item1.Id))).Select(t => t.Result).Take(25));
+        }
+    }
 }
