@@ -40,14 +40,14 @@ public class TierManager : AbstractDirectusManager<Tier>
     public async Task<Tier?> Get(string name) => await GetImpl(
         x => x.Name == name,
         FixNode,
-        new {name},
+        new { name = new { _ieq = name } },
         new {fields = "*,global_requirement.item:Tier_Variant.Variant_id"}
     );
 
     public async Task<List<Tier>> GetAll(string name, int limit = 9999) => await GetAllImpl(
         x => name == "" || x.Name.Contains(name, StringComparison.CurrentCultureIgnoreCase),
         FixNode,
-        name == "" ? null : new { name = new { _contains = name } },
+        name == "" ? null : new { name = new { _icontains = name } },
         new { fields = "*,global_requirement.item:Tier_Variant.Variant_id", limit }
     );
     

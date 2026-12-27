@@ -42,12 +42,12 @@ public class WorldManager : AbstractDirectusManager<World>
         {
             ["_or"] = new object[]
             {
-                new { name },
+                new { name = new { _ieq = name } },
                 new Dictionary<string, object>
                 {
                     ["alt_name"] = new Dictionary<string, object>
                     {
-                        ["item:Alt_Names"] = new { name }
+                        ["item:Alt_Names"] = new { name = new { _ieq = name } }
                     }
                 }
             }

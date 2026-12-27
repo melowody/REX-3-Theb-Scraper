@@ -18,12 +18,12 @@ public class VariantManager : AbstractDirectusManager<Variant>
 
     public async Task<Variant?> Get(string name) => await GetImpl(
         x => x.Name == name,
-        new {name}
+        new { name = new { _ieq = name } }
     );
 
     public async Task<List<Variant>> GetAll(string name, int limit = 9999) => await GetAllImpl(
         x => name == "" || x.Name.Contains(name, StringComparison.CurrentCultureIgnoreCase),
-        name == "" ? null : new { name = new { _contains = name } },
+        name == "" ? null : new { name = new { _icontains = name } },
         new { limit }
     );
     

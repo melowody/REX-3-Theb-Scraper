@@ -17,14 +17,14 @@ public class PlayerManager : AbstractDirectusManager<Player>
     
     public async Task<Player?> Get(long robloxId) => await GetImpl(
         x => x.RobloxId == robloxId,
-        new {roblox_id = robloxId.ToString()}
+        new {roblox_id = new { _ieq = robloxId.ToString() } }
     );
 
     public async Task<Player?> Add(long robloxId) => await UpsertImpl(
         Get,
         robloxId,
-        new { roblox_id = robloxId.ToString() },
-        new { roblox_id = robloxId.ToString() }
+        new { roblox_id = new { _ieq = robloxId.ToString() } },
+        new { roblox_id = new { _ieq = robloxId.ToString() } }
     );
 
     public async Task Remove(int id) => await DeleteImpl(id);
