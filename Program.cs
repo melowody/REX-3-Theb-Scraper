@@ -1,9 +1,11 @@
 ﻿using System.Text.Json;
+using System.Text.Json.Nodes;
 using Discord;
 using GooberTracker.Core.Types.Player;
 using GooberTracker.Core.Types.Tier;
 using GooberTracker.Discord.Bot;
 using GooberTracker.Discord.Scraper;
+using GooberTracker.Discord.Scraper.Sender;
 
 namespace GooberTracker;
 

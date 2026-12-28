@@ -19,7 +19,7 @@ public partial class Scraper(CancellationTokenSource cts) : Utils.JsonSender(cts
 
     public static Task<Track?> GetTrack() => TrackStack?.Pop() ?? Task.FromResult<Track?>(null);
 
-    private async Task<Track?> ParseTrack(JsonObject e)
+    public async Task<Track?> ParseTrack(JsonObject e)
     {
         Console.WriteLine($"[Scraper] Parsing: {e}");
 
@@ -70,7 +70,7 @@ public partial class Scraper(CancellationTokenSource cts) : Utils.JsonSender(cts
         Spawner? spawner;
         if (caveText.Length > 0)
         {
-            spawner = await SpawnerManager.Instance.Get(caveText);
+            spawner = await SpawnerManager.Instance.Get(caveText, world);
             Cts.Token.ThrowIfCancellationRequested();
         }
         else
