@@ -22,9 +22,10 @@ public static class HardCoded
     
     public static async Task<string> GetName(this SpawnerManager.SpawnerAutocompleteHandler _, Spawner spawner)
     {
-        if (spawner.Name != "Gilded Cave") return spawner.Name;
+        if (spawner.Name != "Gilded Cave" && spawner.WorldId != 1 && spawner.WorldId != 3) return spawner.Name;
         var world = await spawner.World;
         return world == null ? spawner.Name : $"{spawner.Name} ({world.Name})";
+
     }
     
     public static async Task<Spawn?> GetSpecialRarity(this Track track)

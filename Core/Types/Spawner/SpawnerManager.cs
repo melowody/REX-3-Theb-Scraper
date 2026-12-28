@@ -17,12 +17,34 @@ public class SpawnerManager : AbstractDirectusManager<Spawner>
     
     public async Task<Spawner?> Get(string name, World.World? world = null) => await GetImpl(
         x => x.Name == name && (world == null || world.Id == x.WorldId),
-        world == null ? new { name = new { _ieq = name } } : new { name = new { _ieq = name }, world = world.Id}
+        world == null ? new
+        {
+            _or = new object[]
+            {
+                new {name = new { _ieq = name }},
+                new {name = new { _eq = name }}
+            }
+        } : new
+        {
+            _or = new object[]
+            {
+                new {name = new { _ieq = name }},
+                new {name = new { _eq = name }}
+            },
+            world = world.Id
+        }
     );
 
     private async Task<List<Spawner>> GetAll(string name) => await GetAllImpl(
         x => name == "" || x.Name.Contains(name, StringComparison.CurrentCultureIgnoreCase),
-        name == "" ? null : new { name = new { _icontains = name }}
+        name == "" ? null : new
+        {
+            _or = new object[]
+            {
+                new {name = new { _icontains = name }},
+                new {name = new { _contains = name }}
+            }
+        }
     );
     
     public class CaveAutocompleteHandler : AutocompleteHandler

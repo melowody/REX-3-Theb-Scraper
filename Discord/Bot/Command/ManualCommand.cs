@@ -18,7 +18,7 @@ public class ManualCommand : InteractionModuleBase<SocketInteractionContext>
         string username,
         [Summary("variant"), Autocomplete(typeof(VariantManager.VariantAutocompleteHandler))] int variantId,
         [Summary("ore"), Autocomplete(typeof(OreManager.OreAutocompleteHandler))] int oreId,
-        [Summary("location"), Autocomplete(typeof(SpawnerManager.CaveAutocompleteHandler))] int spawnerId,
+        [Summary("location"), Autocomplete(typeof(SpawnerManager.SpawnerAutocompleteHandler))] int spawnerId,
         string minedStr,
         string equipStr,
         [Summary("event"), Autocomplete(typeof(EventManager.EventAutocompleteHandler))] int? eventId = null

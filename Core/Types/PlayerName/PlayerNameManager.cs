@@ -14,7 +14,14 @@ public class PlayerNameManager : AbstractDirectusManager<PlayerName>
     
     public async Task<PlayerName?> Get(string name) => await GetImpl(
         x => x.Name == name,
-        new { name = new { _ieq = name } }
+        new
+        {
+            _or = new object[]
+            {
+                new { name = new { _ieq = name } },
+                new { name = new { _eq = name } }
+            }
+        }
     );
     
     public async Task<List<PlayerName>> GetAll(Player.Player player) => await GetAllImpl(
@@ -23,7 +30,15 @@ public class PlayerNameManager : AbstractDirectusManager<PlayerName>
     );
     
     public async Task<PlayerName?> Add(int playerId, string name) => await PostImpl(
-        new { player = playerId, name = new { _ieq = name } }
+        new
+        {
+            player = playerId,
+            _or = new object[]
+            {
+                new { name = new { _ieq = name } },
+                new { name = new { _eq = name } }
+            }
+        }
     );
     
     public async Task<PlayerName?> Add(Player.Player player, string name) => await Add(player.Id, name);

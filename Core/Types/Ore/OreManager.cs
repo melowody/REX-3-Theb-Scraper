@@ -70,6 +70,14 @@ public class OreManager : AbstractDirectusManager<Ore>
                     {
                         ["item:Alt_Names"] = new { name = new { _ieq = name } }
                     }
+                },
+                new { name = new { _eq = name } },
+                new Dictionary<string, object>
+                {
+                    ["alt_name"] = new Dictionary<string, object>
+                    {
+                        ["item:Alt_Names"] = new { name = new { _eq = name } }
+                    }
                 }
             }
         },
