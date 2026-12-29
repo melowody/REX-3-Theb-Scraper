@@ -19,6 +19,13 @@ public class PlayerManager : AbstractDirectusManager<Player>
         x => x.RobloxId == robloxId,
         new {roblox_id = new { _ieq = robloxId.ToString() } }
     );
+    
+    public async Task<List<Player>> ListAll() => await GetAllImpl(
+        x => true,
+        x => x,
+        null,
+        new { limit = -1 }
+    );
 
     public async Task<Player?> Add(long robloxId) => await UpsertImpl(
         Get,

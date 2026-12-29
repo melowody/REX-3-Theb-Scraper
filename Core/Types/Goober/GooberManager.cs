@@ -22,6 +22,13 @@ public class GooberManager : AbstractDirectusManager<Goober>
         new { player_id = player.Id }
     );
 
+    public async Task<List<Goober>> ListAll() => await GetAllImpl(
+        x => true,
+        x => x,
+        null,
+        new { limit = -1 }
+    );
+
     public async Task<Goober?> Add(ulong discordId, Player.Player player) => await UpsertImpl(
         Get,
         discordId,

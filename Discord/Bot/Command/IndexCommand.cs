@@ -1,8 +1,11 @@
 ﻿using Discord;
 using Discord.Interactions;
 using GooberTracker.Core.Types.Event;
+using GooberTracker.Core.Types.Goober;
 using GooberTracker.Core.Types.Multiplier;
 using GooberTracker.Core.Types.Ore;
+using GooberTracker.Core.Types.Player;
+using GooberTracker.Core.Types.PlayerName;
 using GooberTracker.Core.Types.Spawn;
 using GooberTracker.Core.Types.Spawner;
 using GooberTracker.Core.Types.Variant;
@@ -92,6 +95,23 @@ public class IndexCommand : InteractionModuleBase<SocketInteractionContext>
             _event = eventStr
         }));
 
+    }
+
+    [SlashCommand("players", "Get all players in this discord")]
+    [CommandContextType(InteractionContextType.Guild, InteractionContextType.PrivateChannel)]
+    public async Task Players()
+    {
+        await DeferAsync();
+
+        var ids = Context.Guild.Users.Select(x => x.Id).ToList();
+
+        var goobers = await GooberManager.Instance.ListAll();
+        var filteredGoobs = goobers.Where(x => ids.Contains(x.DiscordId));
+
+        var playerNames = await PlayerNameManager.Instance.ListAll();
+        var filteredNames = playerNames.Where(x => filteredGoobs.Any(y => y.PlayerId == x.PlayerId));
+
+        await ModifyOriginalResponseAsync(x => x.Content = string.Join(", ", filteredNames.Select(name => name.Name)));
     }
     
 }

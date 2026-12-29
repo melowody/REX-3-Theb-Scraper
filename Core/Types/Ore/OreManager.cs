@@ -36,7 +36,7 @@ public class OreManager : AbstractDirectusManager<Ore>
         new {fields = "*,alt_name.item:Alt_Names.name"}
     );
     
-    public async Task<List<Ore>> GetAll(string name, int limit = 9999) => await GetAllImpl(
+    public async Task<List<Ore>> GetAll(string name, int limit = -1) => await GetAllImpl(
         x => name == "" || x.Name.Contains(name, StringComparison.CurrentCultureIgnoreCase) || x.AltNames.Any(y => y.Contains(name, StringComparison.CurrentCultureIgnoreCase)),
         FixNode,
         name == "" ? null : new Dictionary<string, object>

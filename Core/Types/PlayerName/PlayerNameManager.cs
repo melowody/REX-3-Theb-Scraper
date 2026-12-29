@@ -43,6 +43,13 @@ public class PlayerNameManager : AbstractDirectusManager<PlayerName>
     
     public async Task<PlayerName?> Add(Player.Player player, string name) => await Add(player.Id, name);
 
+    public async Task<List<PlayerName>> ListAll() => await GetAllImpl(
+        x => true,
+        x => x,
+        null,
+        new { limit = -1 }
+    );
+    
     public async Task Remove(int id) => await DeleteImpl(id);
 
     public async Task Remove(Player.Player player)
