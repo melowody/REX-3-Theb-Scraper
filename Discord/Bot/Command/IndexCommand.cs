@@ -110,8 +110,11 @@ public class IndexCommand : InteractionModuleBase<SocketInteractionContext>
 
         var playerNames = await PlayerNameManager.Instance.ListAll();
         var filteredNames = playerNames.Where(x => filteredGoobs.Any(y => y.PlayerId == x.PlayerId));
+        var ret = string.Join(", ", filteredNames.Select(name => name.Name));
+        var bytes = System.Text.Encoding.UTF8.GetBytes(ret);
+        using var stream = new MemoryStream(bytes);
 
-        await ModifyOriginalResponseAsync(x => x.Content = string.Join(", ", filteredNames.Select(name => name.Name)));
+        await FollowupWithFileAsync(stream, "players.txt", "Players: ");
     }
     
 }
