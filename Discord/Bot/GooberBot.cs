@@ -35,7 +35,10 @@ public class GooberBot : DiscordSocketClient
         1409298754145747086
     ];
     
-    public GooberBot(IServiceProvider? provider = null)
+    public GooberBot(IServiceProvider? provider = null) : base(new DiscordSocketConfig
+    {
+        GatewayIntents = GatewayIntents.Guilds | GatewayIntents.GuildMembers
+    })
     {
        _provider = provider;
        _service = new InteractionService(this, new InteractionServiceConfig()
@@ -82,6 +85,13 @@ public class GooberBot : DiscordSocketClient
     private async Task RegisterCommands()
     {
         if (_commandsRegistered) return;
+        
+        foreach (var guild in Guilds)
+        {
+            Console.WriteLine($"[Bot] Downloading users for {guild.Name}");
+            await guild.DownloadUsersAsync();
+            Console.WriteLine($"[Bot] Downloaded users for {guild.Name}");
+        }
 
         await _service.RegisterCommandsGloballyAsync();
         _commandsRegistered = true;

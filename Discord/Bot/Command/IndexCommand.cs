@@ -102,7 +102,7 @@ public class IndexCommand : InteractionModuleBase<SocketInteractionContext>
     public async Task Players()
     {
         await DeferAsync();
-
+        
         var ids = Context.Guild.Users.Select(x => x.Id).ToList();
 
         var goobers = await GooberManager.Instance.ListAll();
