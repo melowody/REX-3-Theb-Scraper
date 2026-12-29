@@ -22,7 +22,7 @@ public class PlayerManager : AbstractDirectusManager<Player>
     
     public async Task<List<Player>> ListAll() => await GetAllImpl(
         x => true,
-        x => x,
+        x => JsonNode.Parse(x)!,
         null,
         new { limit = -1 }
     );

@@ -1,4 +1,6 @@
-﻿namespace GooberTracker.Core.Types.Goober;
+﻿using System.Text.Json.Nodes;
+
+namespace GooberTracker.Core.Types.Goober;
 
 public class GooberManager : AbstractDirectusManager<Goober>
 {
@@ -24,7 +26,7 @@ public class GooberManager : AbstractDirectusManager<Goober>
 
     public async Task<List<Goober>> ListAll() => await GetAllImpl(
         x => true,
-        x => x,
+        x => JsonNode.Parse(x)!, 
         null,
         new { limit = -1 }
     );

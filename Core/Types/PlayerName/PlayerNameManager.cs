@@ -1,4 +1,6 @@
-﻿namespace GooberTracker.Core.Types.PlayerName;
+﻿using System.Text.Json.Nodes;
+
+namespace GooberTracker.Core.Types.PlayerName;
 
 public class PlayerNameManager : AbstractDirectusManager<PlayerName>
 {
@@ -45,7 +47,7 @@ public class PlayerNameManager : AbstractDirectusManager<PlayerName>
 
     public async Task<List<PlayerName>> ListAll() => await GetAllImpl(
         x => true,
-        x => x,
+        x => JsonNode.Parse(x)!,
         null,
         new { limit = -1 }
     );
